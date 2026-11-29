@@ -2,6 +2,18 @@
 
 Görüntü İşleme dersi haftalık ödevleri (C++ / OpenCV). Her ödev ayrı bir klasörde, ayrı bir Visual Studio projesidir. Her klasörde kaynak kod, ödevin amacını, yöntemini ve sonuçlarını anlatan bir README ve çıktı görüntüleri bulunur.
 
+## Form konuları
+Ödev değerlendirme formundaki her konunun hangi klasörleri kapsadığı:
+
+| Form konusu | Klasörler |
+|---|---|
+| Quantizasyon ve Histogram | [Hafta2_Odev1](Hafta2_Odev1), [Hafta2_Odev2](Hafta2_Odev2) (K-Means nicemleme), [Hafta2_Odev3](Hafta2_Odev3) (parçalı histogram), [Hafta2_Odev4](Hafta2_Odev4), [Hafta3_Odev2](Hafta3_Odev2) (histogram eşitleme), [Hafta3_Odev3](Hafta3_Odev3) (CLAHE) |
+| Uzamsal Filtreler | [Hafta3_Odev2](Hafta3_Odev2), [Hafta3_Odev3](Hafta3_Odev3), [Hafta3_Odev4](Hafta3_Odev4) (3x3 ortalama filtresi) |
+| Kenar Tespit Filtreleri | [Hafta4_Odev1](Hafta4_Odev1), [Hafta4_Odev2](Hafta4_Odev2), [Hafta4_Odev3](Hafta4_Odev3), [Hafta4_Odev4](Hafta4_Odev4), [Hafta4_Odev5](Hafta4_Odev5), [Hafta4_Odev6](Hafta4_Odev6), [Hafta4_Odev7](Hafta4_Odev7), [Hafta4_Canny](Hafta4_Canny), [Hafta4_Boyutlandirma](Hafta4_Boyutlandirma), [Hafta4_Colab_CUDA](Hafta4_Colab_CUDA), [Hafta4_Ortak](Hafta4_Ortak) |
+| Renk Uzayları | [Hafta5_Odev1](Hafta5_Odev1), [Hafta5_Odev2](Hafta5_Odev2), [Hafta5_Odev3](Hafta5_Odev3), [Hafta5_Odev4](Hafta5_Odev4), [Hafta5_CUDA](Hafta5_CUDA), [Renkli_Goruntuler_Python](Renkli_Goruntuler_Python) |
+| Hough Transform | [Hafta6_Hough](Hafta6_Hough) |
+| FFT | [FFT_Odevi](FFT_Odevi) |
+
 ## Hafta 2
 | Klasör | Konu |
 |---|---|
