@@ -1,0 +1,18 @@
+{
+  "numpy_uzaysal_filtreler": "Gauss, medyan, Gauss->medyan dogrulandi",
+  "numpy_1B_temiz1": 2.2737367544323206e-12,
+  "numpy_1B_gurultulu1": 8.185452315956354e-12,
+  "numpy_1B_temiz2": 1.8331451766013172e-12,
+  "numpy_1B_gurultulu2": 1.775845174940208e-12,
+  "numpy_1B_toplam": 4.570154315443183e-12,
+  "numpy_esik_gurultulu1": 2.3092638912203256e-14,
+  "numpy_esik_gurultulu2": 4.884981308350689e-15,
+  "numpy_esik_toplam": 2.1316282072803006e-14,
+  "numpy_2B_temiz": 3.5525752510100435e-10,
+  "numpy_maskeler_temiz": "4/4",
+  "numpy_2B_gauss": 2.3283064365386963e-09,
+  "numpy_maskeler_gauss": "4/4",
+  "numpy_2B_tuzbiber": 2.083517183677228e-10,
+  "numpy_maskeler_tuzbiber": "4/4",
+  "metrikler": "18/18 MSE ve ZNCC dogrulandi"
+}

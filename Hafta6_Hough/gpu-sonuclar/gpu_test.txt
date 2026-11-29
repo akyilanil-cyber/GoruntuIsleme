@@ -1,0 +1,49 @@
+Sun Nov  1 12:01:52 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   37C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Wed_Aug_20_01:58:59_PM_PDT_2025
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+
+gpu_sentetik
+GPU: Tesla T4
+Goruntu: farkli_hucre=0, toplam_oy=518940, beklenen_oy=518940, dogru=8, tepe_esit=1, CPU_ms=4.69406, GPU_sifirlama_kernel_ms=0.357552
+Cizim: gpu_sentetik_dogrular.ppm; oylar ve dogru parametreleri kaydedildi
+Bos: farkli_hucre=0, toplam_oy=0, beklenen_oy=0, dogru=0, tepe_esit=1, CPU_ms=0.012249, GPU_sifirlama_kernel_ms=0.0280576
+Yatay: farkli_hucre=0, toplam_oy=14400, beklenen_oy=14400, dogru=1, tepe_esit=1, CPU_ms=0.09924, GPU_sifirlama_kernel_ms=0.0299008
+Kesisen: farkli_hucre=0, toplam_oy=28620, beklenen_oy=28620, dogru=2, tepe_esit=1, CPU_ms=0.177149, GPU_sifirlama_kernel_ms=0.0318272
+Seyrek: farkli_hucre=0, toplam_oy=79740, beklenen_oy=79740, dogru=13, tepe_esit=1, CPU_ms=0.507004, GPU_sifirlama_kernel_ms=0.0371008
+SONUC: TUM CUDA TESTLERI GECTI
+Windows CPU / Colab GPU: tum matris baytlari esit
+SHA256: af5c51589a6d046b3ac2543c813dc2c28c1e9089d3ff32b1b61b4206cdb65c25
+
+gpu_fotograf
+GPU: Tesla T4
+Goruntu: farkli_hucre=0, toplam_oy=3907080, beklenen_oy=3907080, dogru=12, tepe_esit=1, CPU_ms=20.8175, GPU_sifirlama_kernel_ms=0.712688
+Cizim: gpu_fotograf_dogrular.ppm; oylar ve dogru parametreleri kaydedildi
+Bos: farkli_hucre=0, toplam_oy=0, beklenen_oy=0, dogru=0, tepe_esit=1, CPU_ms=0.010997, GPU_sifirlama_kernel_ms=0.0249344
+Yatay: farkli_hucre=0, toplam_oy=14400, beklenen_oy=14400, dogru=1, tepe_esit=1, CPU_ms=0.090217, GPU_sifirlama_kernel_ms=0.0262144
+Kesisen: farkli_hucre=0, toplam_oy=28620, beklenen_oy=28620, dogru=2, tepe_esit=1, CPU_ms=0.160194, GPU_sifirlama_kernel_ms=0.0280576
+Seyrek: farkli_hucre=0, toplam_oy=79740, beklenen_oy=79740, dogru=13, tepe_esit=1, CPU_ms=0.443899, GPU_sifirlama_kernel_ms=0.0323328
+SONUC: TUM CUDA TESTLERI GECTI
+Windows CPU / Colab GPU: tum matris baytlari esit
+SHA256: 12f0edb8c8fe2adb83216b8209ec24f41b91d5c70cfbfc60815dd138907ae43e

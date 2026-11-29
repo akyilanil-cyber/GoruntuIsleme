@@ -51,6 +51,16 @@ CUDA projeleri (`Hafta5_CUDA`, `Hafta4_Colab_CUDA`) NVIDIA ekran kartı gerektir
 ## Gereksinimler
 Visual Studio 2026, OpenCV 4.14.0 (`C:\opencv`)
 
+## Hafta 6 - Hough Dönüşümü
+| Klasör | Konu |
+|---|---|
+| [Hafta6_Hough](Hafta6_Hough) | Hough dönüşümü ödevinin tüm görevleri: HoughLines/HoughLinesP, kendi doğru ve çember Hough dönüşümü, HoughCircles, eş merkezli çemberler, CUDA (T4) |
+
+## FFT Ödevi
+| Klasör | Konu |
+|---|---|
+| [FFT_Odevi](FFT_Odevi) | Elle yazılmış 1B/2B DFT, gürültü ekleme, Gauss/medyan filtreleri, LP/HP/BP/BR frekans filtreleri |
+
 ## Python ile yapılan ödevler
 | Klasör | Konu |
 |---|---|

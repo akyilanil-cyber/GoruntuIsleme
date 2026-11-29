@@ -1,0 +1,15 @@
+1B kompleks DFT/IDFT ve OpenCV: N=1,2,8,32 GECTI
+Darbe, DC ve Nyquist genlikleri: GECTI
+2B dikdortgen 8x16 DFT: OpenCV en buyuk fark=4.9737991503207e-14 GECTI
+Gurultu sinirlari, sifir gurultu, gecersiz girdiler, sabit filtre, ZNCC ve maskeler: GECTI
+Sinus tepe genlikleri: 12 ve 5 GECTI
+DFT dogrusallik en buyuk hata=1.1503408509936e-11 GECTI
+Esik sonrasi pozitif frekans sayisi: 1,1,2 GECTI
+Parseval bagil hatasi=4.8201726616123e-16 GECTI
+temiz DFT/IDFT en buyuk piksel hatasi=1.442401753593e-12 GECTI
+gauss DFT/IDFT en buyuk piksel hatasi=1.3571366253018e-12 GECTI
+tuzbiber DFT/IDFT en buyuk piksel hatasi=1.2789769243682e-12 GECTI
+128x128 DFT OpenCV en buyuk fark=3.0937796146419e-10 GECTI
+Salt pepper degisen piksel=1632/16384
+DC koruma/silme: 12 filtre sonucu GECTI
+TUM TESTLER GECTI

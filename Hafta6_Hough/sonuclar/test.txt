@@ -1,0 +1,29 @@
+OpenCV: 4.14.0
+Boyut: 320x240
+Canny kenar: 2883
+Median kenar: 1066
+HoughLines: 23
+HoughLinesP: 10
+Kendi dogru: 8
+CPU dogru oylama ve tepe ms: 4.9332
+Cember Canny: 1429
+Cember median: 427
+HoughCircles: 2
+Kendi cember: 4
+Esmerkez cember: 3
+Cember [230, 130, 54]
+Cember [90, 110, 39]
+Cember [90, 110, 45]
+Cember [230, 130, 60]
+Esmerkez [110, 110, 76]
+Esmerkez [110, 110, 30]
+Esmerkez [110, 110, 50]
+Analitik yatay dogru: 80/80; bos girdi: basarili
+Iki cember merkezi <=3 px; esmerkez: 3/3, merkez <=2 px, yaricap <=3 px: basarili
+Ortak CPU referansi: tum oy hucreleri esit
+Tek halka negatif testi: 0 esmerkez aile
+Kaydirilmis merkez (135,125): 3/3, merkez toleransi 2 px
+Farkli merkezli iki halka: 0 esmerkez aile
+Iki esmerkez aile: 6/6 cember, merkezler (105,110), (325,110)
+Fotograf bina: 434x300, Canny=21706, median=6919, HoughLines=4, HoughLinesP=12, kendi=12
+Fotograf seker: Canny=3520, median=1170, HoughCircles=5, kendi=12
