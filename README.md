@@ -50,3 +50,9 @@ CUDA projeleri (`Hafta5_CUDA`, `Hafta4_Colab_CUDA`) NVIDIA ekran kartı gerektir
 
 ## Gereksinimler
 Visual Studio 2026, OpenCV 4.14.0 (`C:\opencv`)
+
+## Python ile yapılan ödevler
+| Klasör | Konu |
+|---|---|
+| [Renkli_Goruntuler_Python](Renkli_Goruntuler_Python) | Renk uzayları, ten tespiti, webcam, Hough ile trafik tabelası |
+| [Stereo_Eslestirme_Python](Stereo_Eslestirme_Python) | Stereo eşleştirme: BM, SGBM, SAD/SSD/ZNCC, kendi SGBM |
