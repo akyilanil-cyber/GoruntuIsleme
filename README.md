@@ -2,6 +2,8 @@
 
 Görüntü İşleme dersinin haftalık ödevleri (C++ / OpenCV, birkaçı Python). Her haftanın ödevleri kendi klasöründe (`Hafta2` ... `Hafta7`). Görev klasörlerinde kod, kısa bir README ve çıktı resimleri var.
 
+Ödevleri hangi tarihte eklediğim commit geçmişinde görünüyor (Commits sayfası).
+
 ## Haftalar
 | Hafta | Form konusu | Klasör |
 |---|---|---|
