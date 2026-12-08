@@ -1,6 +1,6 @@
 # Görüntü İşleme Dersi Ödevleri
 
-Görüntü İşleme dersinin haftalık ödevleri (C++ / OpenCV, birkaçı Python). Her haftanın ödevleri kendi klasöründe (`hafta02` ... `hafta11`). Görev klasörlerinde kod, kısa bir README ve çıktı resimleri var.
+Görüntü İşleme dersinin haftalık ödevleri (C++ / OpenCV, birkaçı Python). Her haftanın ödevleri kendi klasöründe (`hafta02` ... `hafta12`). Görev klasörlerinde kod, kısa bir README ve çıktı resimleri var.
 
 Ödevleri hangi tarihte eklediğim commit geçmişinde görünüyor (Commits sayfası).
 
@@ -15,7 +15,7 @@ Görüntü İşleme dersinin haftalık ödevleri (C++ / OpenCV, birkaçı Python
 | Hafta 7 | FFT | [hafta07-fft](hafta07-fft) |
 | Hafta 9 | Renkli Görüntüler | [hafta09-renkli-goruntuler](hafta09-renkli-goruntuler) |
 | Hafta 10 | Stereo Eşleştirme | [hafta10-stereo](hafta10-stereo) |
-| Hafta 11 | Şablon Eşleştirme | [hafta11-sablon-eslestirme](hafta11-sablon-eslestirme) |
+| Hafta 12 | Şablon Eşleştirme | [hafta12-sablon-eslestirme](hafta12-sablon-eslestirme) |
 
 ## Hafta 2 - Quantizasyon ve Histogram
 | Klasör | Konu |
@@ -68,8 +68,8 @@ Görüntü İşleme dersinin haftalık ödevleri (C++ / OpenCV, birkaçı Python
 ## Hafta 10 - Stereo Eşleştirme
 [hafta10-stereo](hafta10-stereo): Python ile yaptım. BM, SGBM, SAD/SSD/ZNCC ve kendi SGBM'im, Tsukuba çifti ile. Kod `stereo_odev.py`, rapor `stereo_rapor.docx`.
 
-## Hafta 11 - Şablon Eşleştirme
-[hafta11-sablon-eslestirme](hafta11-sablon-eslestirme): Python ile yaptım. matchTemplate'in 6 yöntemi, NMSBoxes ile fikstür kontrolü, kendi SSD/NCC fonksiyonlarım ve konveyör videosunda parça sayma. Kod `sablon_odev.py`, rapor `sablon_rapor.docx`.
+## Hafta 12 - Şablon Eşleştirme
+[hafta12-sablon-eslestirme](hafta12-sablon-eslestirme): Python ile yaptım. matchTemplate'in 6 yöntemi, NMSBoxes ile fikstür kontrolü, kendi SSD/NCC fonksiyonlarım ve konveyör videosunda parça sayma. Kod `sablon_odev.py`, rapor `sablon_rapor.docx`.
 
 ## Çalıştırma
 1. `GoruntuIsleme.slnx` dosyasını Visual Studio ile açın.

@@ -1,4 +1,4 @@
-# Hafta 11 - Şablon Eşleştirme (Python / OpenCV)
+# Hafta 12 - Şablon Eşleştirme (Python / OpenCV)
 
 Hocanın verdiği template matching veri seti ile yapıldı. Kod `sablon_odev.py`, rapor `sablon_rapor.docx`. Veri `veri` klasöründe.
 
