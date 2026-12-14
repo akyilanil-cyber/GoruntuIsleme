@@ -69,7 +69,7 @@ Görüntü İşleme dersinin haftalık ödevleri (C++ / OpenCV, birkaçı Python
 [hafta10-stereo](hafta10-stereo): Python ile yaptım. BM, SGBM, SAD/SSD/ZNCC ve kendi SGBM'im, Tsukuba çifti ile. Kod `stereo_odev.py`, rapor `stereo_rapor.docx`.
 
 ## Hafta 12 - Şablon Eşleştirme
-[hafta12-sablon-eslestirme](hafta12-sablon-eslestirme): Python ile yaptım. matchTemplate'in 6 yöntemi, NMSBoxes ile fikstür kontrolü, kendi SSD/NCC fonksiyonlarım ve konveyör videosunda parça sayma. Kod `sablon_odev.py`, rapor `sablon_rapor.docx`.
+[hafta12-sablon-eslestirme](hafta12-sablon-eslestirme): Python ile yaptım. matchTemplate'in 6 yöntemi, NMSBoxes ile fikstür kontrolü, kendi SSD/NCC fonksiyonlarım ve konveyör videosunda parça sayma. Kod `anil_fikstur_bant.py`, rapor `Anil_Akyil_fikstur_ve_bant_raporu.docx`.
 
 ## Çalıştırma
 1. `GoruntuIsleme.slnx` dosyasını Visual Studio ile açın.
