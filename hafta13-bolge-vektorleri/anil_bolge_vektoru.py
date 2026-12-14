@@ -134,8 +134,8 @@ def gradyan(gri):
 
 def hucre_histogramlari(gri, hucre=8, kutu=9):
     buyukluk, aci = gradyan(gri)
-    # kutu merkezleri 10, 30, ..., 170 derece. Her piksel en yakin iki kutuya
-    # uzakligiyla orantili oy veriyor.
+    # kutu merkezleri 10, 30, ..., 170 derece. Her piksel oyunu en yakin iki kutuya
+    # paylastiriyor, hangisine daha yakinsa o daha cok aliyor.
     konum = aci / (180.0 / kutu) - 0.5
     alt = np.floor(konum).astype(np.int64)
     oran = konum - alt
