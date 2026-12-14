@@ -1,6 +1,6 @@
 # Görüntü İşleme Dersi Ödevleri
 
-Görüntü İşleme dersinin haftalık ödevleri (C++ / OpenCV, birkaçı Python). Her haftanın ödevleri kendi klasöründe (`hafta02` ... `hafta12`). Görev klasörlerinde kod, kısa bir README ve çıktı resimleri var.
+Görüntü İşleme dersinin haftalık ödevleri (C++ / OpenCV, birkaçı Python). Her haftanın ödevleri kendi klasöründe (`hafta02` ... `hafta13`). Görev klasörlerinde kod, kısa bir README ve çıktı resimleri var.
 
 Ödevleri hangi tarihte eklediğim commit geçmişinde görünüyor (Commits sayfası).
 
@@ -16,6 +16,7 @@ Görüntü İşleme dersinin haftalık ödevleri (C++ / OpenCV, birkaçı Python
 | Hafta 9 | Renkli Görüntüler | [hafta09-renkli-goruntuler](hafta09-renkli-goruntuler) |
 | Hafta 10 | Stereo Eşleştirme | [hafta10-stereo](hafta10-stereo) |
 | Hafta 12 | Şablon Eşleştirme | [hafta12-sablon-eslestirme](hafta12-sablon-eslestirme) |
+| Hafta 13 | Öznitelik Vektörü Oluşturma | [hafta13-bolge-vektorleri](hafta13-bolge-vektorleri) |
 
 ## Hafta 2 - Quantizasyon ve Histogram
 | Klasör | Konu |
@@ -70,6 +71,9 @@ Görüntü İşleme dersinin haftalık ödevleri (C++ / OpenCV, birkaçı Python
 
 ## Hafta 12 - Şablon Eşleştirme
 [hafta12-sablon-eslestirme](hafta12-sablon-eslestirme): Python ile yaptım. matchTemplate'in 6 yöntemi, NMSBoxes ile fikstür kontrolü, kendi SSD/NCC fonksiyonlarım ve konveyör videosunda parça sayma. Kod `anil_fikstur_bant.py`, rapor `Anil_Akyil_fikstur_ve_bant_raporu.docx`.
+
+## Hafta 13 - Öznitelik Vektörü Oluşturma
+[hafta13-bolge-vektorleri](hafta13-bolge-vektorleri): Python ile yaptım. Resimden kestiğim bölgeyi renk, LBP, HOG ve birkaç başka sayı dizisine çevirip kendi yakınlık ölçütümle karşılaştırıyorum. Kod `anil_bolge_vektoru.py`, rapor `Anil_Akyil_bolge_vektoru_raporu.docx`.
 
 ## Çalıştırma
 1. `GoruntuIsleme.slnx` dosyasını Visual Studio ile açın.

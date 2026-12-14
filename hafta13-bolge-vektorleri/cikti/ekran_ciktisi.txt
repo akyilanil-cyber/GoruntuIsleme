@@ -1,0 +1,69 @@
+== oznitelik vektorleri (12 bolge) ==
+  renk_bgr  boy    48   ortalama sure 0.097 ms (100 tekrar)   portakal ilk 5: [0.039, 0.127, 0.081, 0.033, 0.015]
+  renk_hsv  boy    48   ortalama sure 0.119 ms (100 tekrar)   portakal ilk 5: [0.009, 0.323, 0.001, 0.0, 0.0]
+  lbp       boy   256   ortalama sure 0.109 ms (100 tekrar)   portakal ilk 5: [0.043, 0.005, 0.015, 0.012, 0.005]
+  hog       boy  1764   ortalama sure 0.765 ms (100 tekrar)   portakal ilk 5: [0.132, 0.165, 0.123, 0.096, 0.084]
+  glcm      boy    16   ortalama sure 1.020 ms (100 tekrar)   portakal ilk 5: [0.004, 0.283, 0.814, 0.821, 0.005]
+  moment    boy     9   ortalama sure 0.760 ms (100 tekrar)   portakal ilk 5: [0.168, 0.444, 0.67, 0.14, 0.078]
+  sift      boy   128   ortalama sure 0.162 ms (100 tekrar)   portakal ilk 5: [0.007, 0.005, 0.008, 0.005, 0.004]
+  birlesik  boy  2068   ortalama sure 1.019 ms (100 tekrar)   portakal ilk 5: [0.003, 0.108, 0.0, 0.0, 0.0]
+
+== bozulmus bolge kendi aslini en yakin buluyor mu (84 sorgu) ==
+                  benim      oklid  manhattan    kosinus    kesisim
+  renk_bgr           75         73         75         74         75
+  renk_hsv           79         77         80         79         80
+  lbp                70         71         68         71         68
+  hog                76         77         79         77         78
+  glcm               55         59         61         57          -
+  moment             78         78         78         78          -
+  sift               82         82         82         82         82
+  birlesik           83         78         84         80         84
+
+== benim olcutumle bozma turune gore dogru sayisi (12 uzerinden) ==
+              parlaklik   kontrast    gurultu    bulanik   kaydirma   dondurme      olcek
+  renk_bgr            3         12         12         12         12         12         12
+  renk_hsv            7         12         12         12         12         12         12
+  lbp                12         12          5          6         12         12         11
+  hog                12         12         11         12          5         12         12
+  glcm               11          4          6          4         10         11          9
+  moment              8         11         12         12         12         12         11
+  sift               12         12         12         12         10         12         12
+  birlesik           11         12         12         12         12         12         12
+
+== benim olcutum: ayni bolge ve farkli bolge ortalama yakinligi ==
+  renk_bgr  ayni 0.897   farkli 0.429
+  renk_hsv  ayni 0.918   farkli 0.405
+  lbp       ayni 0.951   farkli 0.850
+  hog       ayni 0.944   farkli 0.811
+  glcm      ayni 0.997   farkli 0.970
+  moment    ayni 0.990   farkli 0.802
+  sift      ayni 0.970   farkli 0.722
+  birlesik  ayni 0.938   farkli 0.689
+
+== tsukuba: sagdaki bolge soldaki 6 bolge icinden kendini buluyor mu ==
+                  benim      oklid  manhattan    kosinus    kesisim
+  renk_bgr            6          6          6          6          6
+  renk_hsv            6          6          6          6          6
+  lbp                 6          6          6          6          6
+  hog                 6          6          6          6          6
+  glcm                5          5          5          6          -
+  moment              6          6          6          6          -
+  sift                6          6          6          6          6
+  birlesik            6          6          6          6          6
+
+  birlesik vektorle sol-sag yakinliklari: {'abajur': 0.955, 'bust': 0.98, 'kutu': 0.917, 'kitaplar': 0.969, 'kamera': 0.973, 'kagit': 0.979}
+
+== kontroller ==
+  renk_calcHist_farki                0.0
+  lbp_dongu_farkli_piksel            0
+  hog_dongu_en_buyuk_fark            1.7053025658242404e-13
+  lbp_elle_ornek                     241
+  hog_yatay_kenar_90_derece_orani    1.0
+  hog_dikey_kenar_10_ve_170_orani    [0.5, 0.5]
+  oklid_cv2_farki                    0.0
+  manhattan_cv2_farki                2.220446049250313e-16
+  benim_cv2_chisqr_alt_farki         3.830331607446169e-09
+  kesisim_cv2_farki                  7.717904093595962e-10
+  yakinlik_kendisiyle                1.0
+  yakinlik_simetri_farki             0.0
+  yakinlik_hic_ortak_yok             0.0

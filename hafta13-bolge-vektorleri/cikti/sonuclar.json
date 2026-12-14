@@ -1,0 +1,341 @@
+{
+ "bolge_sayisi": 12,
+ "vektor": {
+  "renk_bgr": {
+   "boy": 48,
+   "sure_ms": 0.097
+  },
+  "renk_hsv": {
+   "boy": 48,
+   "sure_ms": 0.119
+  },
+  "lbp": {
+   "boy": 256,
+   "sure_ms": 0.109
+  },
+  "hog": {
+   "boy": 1764,
+   "sure_ms": 0.765
+  },
+  "glcm": {
+   "boy": 16,
+   "sure_ms": 1.02
+  },
+  "moment": {
+   "boy": 9,
+   "sure_ms": 0.76
+  },
+  "sift": {
+   "boy": 128,
+   "sure_ms": 0.162
+  },
+  "birlesik": {
+   "boy": 2068,
+   "sure_ms": 1.019
+  }
+ },
+ "olcut_dogru": {
+  "renk_bgr": {
+   "benim": 75,
+   "oklid": 73,
+   "manhattan": 75,
+   "kosinus": 74,
+   "kesisim": 75
+  },
+  "renk_hsv": {
+   "benim": 79,
+   "oklid": 77,
+   "manhattan": 80,
+   "kosinus": 79,
+   "kesisim": 80
+  },
+  "lbp": {
+   "benim": 70,
+   "oklid": 71,
+   "manhattan": 68,
+   "kosinus": 71,
+   "kesisim": 68
+  },
+  "hog": {
+   "benim": 76,
+   "oklid": 77,
+   "manhattan": 79,
+   "kosinus": 77,
+   "kesisim": 78
+  },
+  "glcm": {
+   "benim": 55,
+   "oklid": 59,
+   "manhattan": 61,
+   "kosinus": 57
+  },
+  "moment": {
+   "benim": 78,
+   "oklid": 78,
+   "manhattan": 78,
+   "kosinus": 78
+  },
+  "sift": {
+   "benim": 82,
+   "oklid": 82,
+   "manhattan": 82,
+   "kosinus": 82,
+   "kesisim": 82
+  },
+  "birlesik": {
+   "benim": 83,
+   "oklid": 78,
+   "manhattan": 84,
+   "kosinus": 80,
+   "kesisim": 84
+  }
+ },
+ "bozma_turu": {
+  "renk_bgr": {
+   "parlaklik": 3,
+   "kontrast": 12,
+   "gurultu": 12,
+   "bulanik": 12,
+   "kaydirma": 12,
+   "dondurme": 12,
+   "olcek": 12
+  },
+  "renk_hsv": {
+   "parlaklik": 7,
+   "kontrast": 12,
+   "gurultu": 12,
+   "bulanik": 12,
+   "kaydirma": 12,
+   "dondurme": 12,
+   "olcek": 12
+  },
+  "lbp": {
+   "parlaklik": 12,
+   "kontrast": 12,
+   "gurultu": 5,
+   "bulanik": 6,
+   "kaydirma": 12,
+   "dondurme": 12,
+   "olcek": 11
+  },
+  "hog": {
+   "parlaklik": 12,
+   "kontrast": 12,
+   "gurultu": 11,
+   "bulanik": 12,
+   "kaydirma": 5,
+   "dondurme": 12,
+   "olcek": 12
+  },
+  "glcm": {
+   "parlaklik": 11,
+   "kontrast": 4,
+   "gurultu": 6,
+   "bulanik": 4,
+   "kaydirma": 10,
+   "dondurme": 11,
+   "olcek": 9
+  },
+  "moment": {
+   "parlaklik": 8,
+   "kontrast": 11,
+   "gurultu": 12,
+   "bulanik": 12,
+   "kaydirma": 12,
+   "dondurme": 12,
+   "olcek": 11
+  },
+  "sift": {
+   "parlaklik": 12,
+   "kontrast": 12,
+   "gurultu": 12,
+   "bulanik": 12,
+   "kaydirma": 10,
+   "dondurme": 12,
+   "olcek": 12
+  },
+  "birlesik": {
+   "parlaklik": 11,
+   "kontrast": 12,
+   "gurultu": 12,
+   "bulanik": 12,
+   "kaydirma": 12,
+   "dondurme": 12,
+   "olcek": 12
+  }
+ },
+ "ayirma": {
+  "renk_bgr": [
+   0.897,
+   0.429
+  ],
+  "renk_hsv": [
+   0.918,
+   0.405
+  ],
+  "lbp": [
+   0.951,
+   0.85
+  ],
+  "hog": [
+   0.944,
+   0.811
+  ],
+  "glcm": [
+   0.997,
+   0.97
+  ],
+  "moment": [
+   0.99,
+   0.802
+  ],
+  "sift": [
+   0.97,
+   0.722
+  ],
+  "birlesik": [
+   0.938,
+   0.689
+  ]
+ },
+ "stereo": {
+  "renk_bgr": {
+   "benim": 6,
+   "oklid": 6,
+   "manhattan": 6,
+   "kosinus": 6,
+   "kesisim": 6
+  },
+  "renk_hsv": {
+   "benim": 6,
+   "oklid": 6,
+   "manhattan": 6,
+   "kosinus": 6,
+   "kesisim": 6
+  },
+  "lbp": {
+   "benim": 6,
+   "oklid": 6,
+   "manhattan": 6,
+   "kosinus": 6,
+   "kesisim": 6
+  },
+  "hog": {
+   "benim": 6,
+   "oklid": 6,
+   "manhattan": 6,
+   "kosinus": 6,
+   "kesisim": 6
+  },
+  "glcm": {
+   "benim": 5,
+   "oklid": 5,
+   "manhattan": 5,
+   "kosinus": 6
+  },
+  "moment": {
+   "benim": 6,
+   "oklid": 6,
+   "manhattan": 6,
+   "kosinus": 6
+  },
+  "sift": {
+   "benim": 6,
+   "oklid": 6,
+   "manhattan": 6,
+   "kosinus": 6,
+   "kesisim": 6
+  },
+  "birlesik": {
+   "benim": 6,
+   "oklid": 6,
+   "manhattan": 6,
+   "kosinus": 6,
+   "kesisim": 6
+  }
+ },
+ "stereo_yakinlik": {
+  "renk_bgr": {
+   "abajur": 0.985,
+   "bust": 0.994,
+   "kutu": 0.978,
+   "kitaplar": 0.979,
+   "kamera": 0.982,
+   "kagit": 0.996
+  },
+  "renk_hsv": {
+   "abajur": 0.988,
+   "bust": 0.995,
+   "kutu": 0.981,
+   "kitaplar": 0.983,
+   "kamera": 0.991,
+   "kagit": 0.997
+  },
+  "lbp": {
+   "abajur": 0.965,
+   "bust": 0.98,
+   "kutu": 0.955,
+   "kitaplar": 0.98,
+   "kamera": 0.973,
+   "kagit": 0.972
+  },
+  "hog": {
+   "abajur": 0.912,
+   "bust": 0.965,
+   "kutu": 0.816,
+   "kitaplar": 0.944,
+   "kamera": 0.956,
+   "kagit": 0.969
+  },
+  "glcm": {
+   "abajur": 0.999,
+   "bust": 1.0,
+   "kutu": 1.0,
+   "kitaplar": 1.0,
+   "kamera": 1.0,
+   "kagit": 1.0
+  },
+  "moment": {
+   "abajur": 0.999,
+   "bust": 0.999,
+   "kutu": 0.994,
+   "kitaplar": 0.998,
+   "kamera": 0.999,
+   "kagit": 1.0
+  },
+  "sift": {
+   "abajur": 0.923,
+   "bust": 0.984,
+   "kutu": 0.93,
+   "kitaplar": 0.99,
+   "kamera": 0.995,
+   "kagit": 0.997
+  },
+  "birlesik": {
+   "abajur": 0.955,
+   "bust": 0.98,
+   "kutu": 0.917,
+   "kitaplar": 0.969,
+   "kamera": 0.973,
+   "kagit": 0.979
+  }
+ },
+ "kontrol": {
+  "renk_calcHist_farki": 0.0,
+  "lbp_dongu_farkli_piksel": 0,
+  "hog_dongu_en_buyuk_fark": 1.7053025658242404e-13,
+  "lbp_elle_ornek": 241,
+  "hog_yatay_kenar_90_derece_orani": 1.0,
+  "hog_dikey_kenar_10_ve_170_orani": [
+   0.5,
+   0.5
+  ],
+  "oklid_cv2_farki": 0.0,
+  "manhattan_cv2_farki": 2.220446049250313e-16,
+  "benim_cv2_chisqr_alt_farki": 3.830331607446169e-09,
+  "kesisim_cv2_farki": 7.717904093595962e-10,
+  "yakinlik_kendisiyle": 1.0,
+  "yakinlik_simetri_farki": 0.0,
+  "yakinlik_hic_ortak_yok": 0.0
+ }
+}
