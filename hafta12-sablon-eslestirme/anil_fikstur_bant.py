@@ -1,10 +1,11 @@
 """
-Goruntu Isleme - Odev: Sablon Eslestirme (Template Matching)
+Anil Akyil - goruntu isleme dersi
+Fikstur resimlerinde ve bant videolarinda sablonla parca ariyorum.
 Veri seti: veri klasorundeki fikstur resimleri ve konveyor videolari
 
 Kullanim:
-    python sablon_odev.py          -> butun gorevler
-    python sablon_odev.py 1 2 3    -> sadece istenen gorevler
+    python anil_fikstur_bant.py          -> butun gorevler
+    python anil_fikstur_bant.py 1 2 3    -> sadece istenen gorevler
 Cikti resimleri ve videolar cikti klasorune kaydedilir.
 Not: Windows'ta yolda Turkce karakter olunca cv2.imread acamiyor,
 o yuzden bu klasorun icinden calistirmak lazim.
