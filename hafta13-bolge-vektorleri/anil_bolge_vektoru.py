@@ -53,6 +53,9 @@ BOZMALAR = ["parlaklik", "kontrast", "gurultu", "bulanik", "kaydirma", "dondurme
 # ---------------------------------------------------------------- dosya islemleri
 def oku(yol):
     # cv2.imread yolda Turkce harf olunca acamiyor, o yuzden boyle okuyorum
+    if not os.path.isfile(yol) or os.path.getsize(yol) == 0:
+        print("dosya yok ya da bos:", yol)
+        sys.exit(1)
     img = cv2.imdecode(np.fromfile(yol, np.uint8), cv2.IMREAD_COLOR)
     if img is None:
         print("okunamadi:", yol)
@@ -208,7 +211,8 @@ def sift_vektoru(roi):
 
 
 def birlesik_vektor(roi):
-    # renk + doku + kenar yan yana; her parcanin toplami 1/3 olsun ki biri digerini ezmesin
+    # renk + doku + kenar yan yana, her parcanin toplami 1/3. Boylece toplami cok buyuk olan HOG
+    # benim olcutumde ve Manhattan'da digerlerini ezmiyor. Oklid ve kosinuste yine renk agir basiyor.
     parcalar = [renk_vektoru(roi, "hsv"), lbp_vektoru(roi), hog_vektoru(roi)]
     return np.concatenate([p / p.sum() / 3 if p.sum() > 0 else p for p in parcalar])
 
@@ -234,7 +238,7 @@ def l1(v):
 
 
 def yakinlik(a, b):
-    """Benim olcutum. 1 = ayni, 0 = hic ortak yani yok.
+    """Benim olcutum. 1 = ayni. Histogramlarda hic ortak dolu kutu yoksa 0 cikiyor.
     yakinlik = 1 - toplam( (a-b)^2 / (|a|+|b|) ) / toplam( |a|+|b| )
     Her terim en fazla |a|+|b| olabildigi icin sonuc hep 0 ile 1 arasinda kaliyor."""
     payda = np.abs(a) + np.abs(b)
@@ -325,12 +329,25 @@ def hog_cizimi(gri, olcek=4):
             for k in range(9):
                 # cizgiyi gradyana dik ciziyorum, boylece kenarin yonunde oluyor
                 t = np.radians(k * 20 + 10 + 90)
-                r = boy * H[i, j, k] / tepe
-                if r >= 1:
+                guc = np.sqrt(H[i, j, k] / tepe)  # karekok aliyorum ki zayif yonler de gorunsun
+                r = boy * guc
+                if r >= 2:
                     p0 = (int(cx - r * np.cos(t)), int(cy - r * np.sin(t)))
                     p1 = (int(cx + r * np.cos(t)), int(cy + r * np.sin(t)))
-                    cv2.line(tuval, p0, p1, int(80 + 175 * H[i, j, k] / tepe), 1, cv2.LINE_AA)
+                    cv2.line(tuval, p0, p1, int(80 + 175 * guc), 1, cv2.LINE_AA)
     return cv2.cvtColor(tuval, cv2.COLOR_GRAY2BGR)
+
+
+def hog_haritasi(v, gen):
+    # 1764 cubuk yan yana sigmiyor, ust uste biniyor. O yuzden tablo gibi ciziyorum:
+    # her sutun bir blok (49 tane), her satir o bloktaki 36 sayidan biri
+    M = v.reshape(49, 36).T
+    g = 255 - (M / (M.max() if M.max() > 0 else 1) * 255).astype(np.uint8)
+    g = cv2.resize(g, (49 * 16, 36 * 5), interpolation=cv2.INTER_NEAREST)
+    tuval = np.full((g.shape[0] + 30, gen, 3), 255, np.uint8)
+    yazi(tuval, "HOG vektoru: 1764 (sutun: 49 blok, satir: bloktaki 36 sayi, koyu = buyuk)", 8, 18)
+    tuval[26:26 + g.shape[0], 2:2 + g.shape[1]] = cv2.cvtColor(g, cv2.COLOR_GRAY2BGR)
+    return tuval
 
 
 def yan_yana(resimler, bosluk=10):
@@ -391,7 +408,7 @@ def vektor_resmi(roi, ad):
     grafikler = [
         cubuk_grafik(renk_vektoru(roi, "hsv"), "renk (HSV) vektoru: 16 H + 16 S + 16 V = 48", gen, renkler=renkler),
         cubuk_grafik(lbp_vektoru(roi), "LBP histogrami: 256", gen),
-        cubuk_grafik(hog_vektoru(roi), "HOG vektoru: 1764", gen),
+        hog_haritasi(hog_vektoru(roi), gen),
         cubuk_grafik(sift_vektoru(roi), "SIFT tarifi: 128", gen),
     ]
     baslik = np.full((30, gen, 3), 255, np.uint8)
@@ -461,6 +478,42 @@ def hucre_dongu(gri):
     return H
 
 
+def glcm_dongu(gri):
+    g = gri.astype(int) // 16
+    n = g.shape[0]
+    sonuc = []
+    for ds, dk in [(0, 1), (-1, 1), (-1, 0), (-1, -1)]:
+        P = np.zeros((16, 16))
+        for s in range(n):
+            for k in range(n):
+                if 0 <= s + ds < n and 0 <= k + dk < n:
+                    P[g[s, k], g[s + ds, k + dk]] += 1
+                    P[g[s + ds, k + dk], g[s, k]] += 1
+        P /= P.sum()
+        ciftler = [(i, j, P[i, j]) for i in range(16) for j in range(16)]
+        ort = sum(i * p for i, j, p in ciftler)
+        var = sum((i - ort) ** 2 * p for i, j, p in ciftler)
+        kor = sum((i - ort) * (j - ort) * p for i, j, p in ciftler) / var if var > 0 else 1.0
+        sonuc += [sum(p * (i - j) ** 2 for i, j, p in ciftler) / 225,
+                  sum(p * p for i, j, p in ciftler),
+                  sum(p / (1 + abs(i - j)) for i, j, p in ciftler),
+                  (kor + 1) / 2]
+    return np.array(sonuc)
+
+
+def moment_dongu(roi):
+    ortlar, stdler, carpikliklar = [], [], []
+    for c in range(3):
+        degerler = [float(d) for d in roi[:, :, c].ravel()]
+        n = len(degerler)
+        ort = sum(degerler) / n
+        ortlar.append(ort)
+        stdler.append((sum((d - ort) ** 2 for d in degerler) / n) ** 0.5)
+        ucuncu = sum((d - ort) ** 3 for d in degerler) / n
+        carpikliklar.append(np.sign(ucuncu) * abs(ucuncu) ** (1 / 3))
+    return np.array(ortlar + stdler + carpikliklar) / 255.0
+
+
 def kontroller(roi1, roi2, log):
     log("")
     log("== kontroller ==")
@@ -475,6 +528,8 @@ def kontroller(roi1, roi2, log):
     gri = gri64(roi1)
     s["lbp_dongu_farkli_piksel"] = int(np.sum(lbp_dongu(gri) != lbp_resmi(gri)))
     s["hog_dongu_en_buyuk_fark"] = float(np.abs(hucre_dongu(gri) - hucre_histogramlari(gri)).max())
+    s["glcm_dongu_en_buyuk_fark"] = float(np.abs(glcm_dongu(gri) - glcm_vektoru(roi1)).max())
+    s["moment_dongu_en_buyuk_fark"] = float(np.abs(moment_dongu(roi1) - moment_vektoru(roi1)).max())
     # 3x3'luk elle hesapladigim ornek
     ornek = np.array([[6, 5, 2], [7, 6, 1], [9, 8, 7]], np.uint8)
     s["lbp_elle_ornek"] = int(lbp_resmi(ornek)[0, 0])  # elle: 1+16+32+64+128 = 241
@@ -496,6 +551,7 @@ def kontroller(roi1, roi2, log):
     s["benim_cv2_chisqr_alt_farki"] = float(abs(benim_uzaklik(a, b) - cv2.compareHist(fa, fb, cv2.HISTCMP_CHISQR_ALT) / 4))
     s["kesisim_cv2_farki"] = float(abs((1 - kesisim(a, b)) - cv2.compareHist(fa, fb, cv2.HISTCMP_INTERSECT)))
     # olcut ozellikleri
+    s["yakinlik_elle_ornek"] = round(float(yakinlik(np.array([0.5, 0.3, 0.2]), np.array([0.4, 0.4, 0.2]))), 3)
     s["yakinlik_kendisiyle"] = float(yakinlik(a, a))
     s["yakinlik_simetri_farki"] = float(abs(yakinlik(a, b) - yakinlik(b, a)))
     s["yakinlik_hic_ortak_yok"] = float(yakinlik(np.array([1.0, 0.0]), np.array([0.0, 1.0])))
@@ -511,6 +567,47 @@ def en_yakin_dogru(sorgular, galeri, uzaklik):
         d = [uzaklik(q, g) for g in galeri]
         dogru += int(np.argmin(d) == i)
     return dogru
+
+
+def ek_olcumler(resimler, adlar, roiler, V, Q, QV, log):
+    # yazida gecen diger sayilar da koddan ciksin diye
+    log("")
+    log("== ek olcumler ==")
+    s = {}
+    # tek esik neden olmuyor: 5 saga 5 asagi kaydirilmis portakal ile alakasiz cim bolgesi
+    _, d, x, y, w, h = BOLGELER[adlar.index("portakal")]
+    portakal = roiler[adlar.index("portakal")]
+    digerleri = {"kaymis": roi_kes(resimler[d], x + 5, y + 5, w, h), "cim": roiler[adlar.index("cim")]}
+    for ad, roi in digerleri.items():
+        for oz in ("hog", "renk_hsv"):
+            f = OZNITELIKLER[oz]
+            s["%s_%s" % (ad, oz)] = round(float(yakinlik(f(portakal), f(roi))), 3)
+        log("  portakal - %-6s  hog %.3f   renk_hsv %.3f" % (ad, s[ad + "_hog"], s[ad + "_renk_hsv"]))
+
+    # ilk halim: olcutun icinde once toplami 1 yapiyordum
+    def normalize_ederek(a, b):
+        return 1.0 - yakinlik(l1(a), l1(b))
+
+    for oz in ("glcm", "moment"):
+        s["normalize_" + oz] = sum(en_yakin_dogru(QV[oz][t], V[oz], normalize_ederek) for t in BOZMALAR)
+        log("  once normalize edince %s: %d dogru" % (oz, s["normalize_" + oz]))
+
+    # birlesik vektorde oklid uzakliginin karesi hangi parcadan geliyor (renk 48, LBP 256, HOG 1764)
+    paylar = []
+    for i, a in enumerate(V["birlesik"]):
+        for b in V["birlesik"][i + 1:]:
+            kare = (a - b) ** 2
+            paylar.append([p.sum() / kare.sum() for p in (kare[:48], kare[48:304], kare[304:])])
+    s["oklid_paylari"] = [round(float(p), 1) for p in 100 * np.mean(paylar, axis=0)]
+    log("  birlesikte oklid karesinin payi (renk, lbp, hog) %%: %s" % s["oklid_paylari"])
+
+    # parlaklik +40 bina cephesinde pikselleri 255'te kirpiyor
+    i = adlar.index("bina_cephe")
+    s["bina_255_yuzde"] = int(round(100 * float(np.mean(gri64(Q["parlaklik"][i]) == 255))))
+    s["bina_lbp_yakinlik"] = round(float(yakinlik(QV["lbp"]["parlaklik"][i], V["lbp"][i])), 3)
+    log("  bina cephesi +40: gri piksellerin %%%d kadari 255, LBP yakinligi %.3f"
+        % (s["bina_255_yuzde"], s["bina_lbp_yakinlik"]))
+    return s
 
 
 def deneyler():
@@ -618,6 +715,7 @@ def deneyler():
     log("")
     log("  birlesik vektorle sol-sag yakinliklari: %s" % sonuc["stereo_yakinlik"]["birlesik"])
 
+    sonuc["ek"] = ek_olcumler(resimler, adlar, roiler, V, Q, QV, log)
     sonuc["kontrol"] = kontroller(roiler[0], roiler[1], log)
 
     with open(os.path.join(CIKTI, "sonuclar.json"), "w", encoding="utf-8") as f:

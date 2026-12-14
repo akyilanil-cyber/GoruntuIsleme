@@ -1,12 +1,12 @@
 == oznitelik vektorleri (12 bolge) ==
-  renk_bgr  boy    48   ortalama sure 0.097 ms (100 tekrar)   portakal ilk 5: [0.039, 0.127, 0.081, 0.033, 0.015]
-  renk_hsv  boy    48   ortalama sure 0.119 ms (100 tekrar)   portakal ilk 5: [0.009, 0.323, 0.001, 0.0, 0.0]
-  lbp       boy   256   ortalama sure 0.109 ms (100 tekrar)   portakal ilk 5: [0.043, 0.005, 0.015, 0.012, 0.005]
-  hog       boy  1764   ortalama sure 0.765 ms (100 tekrar)   portakal ilk 5: [0.132, 0.165, 0.123, 0.096, 0.084]
-  glcm      boy    16   ortalama sure 1.020 ms (100 tekrar)   portakal ilk 5: [0.004, 0.283, 0.814, 0.821, 0.005]
-  moment    boy     9   ortalama sure 0.760 ms (100 tekrar)   portakal ilk 5: [0.168, 0.444, 0.67, 0.14, 0.078]
-  sift      boy   128   ortalama sure 0.162 ms (100 tekrar)   portakal ilk 5: [0.007, 0.005, 0.008, 0.005, 0.004]
-  birlesik  boy  2068   ortalama sure 1.019 ms (100 tekrar)   portakal ilk 5: [0.003, 0.108, 0.0, 0.0, 0.0]
+  renk_bgr  boy    48   ortalama sure 0.091 ms (100 tekrar)   portakal ilk 5: [0.039, 0.127, 0.081, 0.033, 0.015]
+  renk_hsv  boy    48   ortalama sure 0.110 ms (100 tekrar)   portakal ilk 5: [0.009, 0.323, 0.001, 0.0, 0.0]
+  lbp       boy   256   ortalama sure 0.098 ms (100 tekrar)   portakal ilk 5: [0.043, 0.005, 0.015, 0.012, 0.005]
+  hog       boy  1764   ortalama sure 0.633 ms (100 tekrar)   portakal ilk 5: [0.132, 0.165, 0.123, 0.096, 0.084]
+  glcm      boy    16   ortalama sure 0.793 ms (100 tekrar)   portakal ilk 5: [0.004, 0.283, 0.814, 0.821, 0.005]
+  moment    boy     9   ortalama sure 0.655 ms (100 tekrar)   portakal ilk 5: [0.168, 0.444, 0.67, 0.14, 0.078]
+  sift      boy   128   ortalama sure 0.123 ms (100 tekrar)   portakal ilk 5: [0.007, 0.005, 0.008, 0.005, 0.004]
+  birlesik  boy  2068   ortalama sure 0.826 ms (100 tekrar)   portakal ilk 5: [0.003, 0.108, 0.0, 0.0, 0.0]
 
 == bozulmus bolge kendi aslini en yakin buluyor mu (84 sorgu) ==
                   benim      oklid  manhattan    kosinus    kesisim
@@ -53,10 +53,20 @@
 
   birlesik vektorle sol-sag yakinliklari: {'abajur': 0.955, 'bust': 0.98, 'kutu': 0.917, 'kitaplar': 0.969, 'kamera': 0.973, 'kagit': 0.979}
 
+== ek olcumler ==
+  portakal - kaymis  hog 0.916   renk_hsv 0.998
+  portakal - cim     hog 0.885   renk_hsv 0.127
+  once normalize edince glcm: 51 dogru
+  once normalize edince moment: 75 dogru
+  birlesikte oklid karesinin payi (renk, lbp, hog) %: [92.9, 6.8, 0.3]
+  bina cephesi +40: gri piksellerin %72 kadari 255, LBP yakinligi 0.591
+
 == kontroller ==
   renk_calcHist_farki                0.0
   lbp_dongu_farkli_piksel            0
   hog_dongu_en_buyuk_fark            1.7053025658242404e-13
+  glcm_dongu_en_buyuk_fark           4.440892098500626e-16
+  moment_dongu_en_buyuk_fark         9.43689570931383e-16
   lbp_elle_ornek                     241
   hog_yatay_kenar_90_derece_orani    1.0
   hog_dikey_kenar_10_ve_170_orani    [0.5, 0.5]
@@ -64,6 +74,7 @@
   manhattan_cv2_farki                2.220446049250313e-16
   benim_cv2_chisqr_alt_farki         3.830331607446169e-09
   kesisim_cv2_farki                  7.717904093595962e-10
+  yakinlik_elle_ornek                0.987
   yakinlik_kendisiyle                1.0
   yakinlik_simetri_farki             0.0
   yakinlik_hic_ortak_yok             0.0

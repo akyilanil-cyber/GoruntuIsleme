@@ -3,35 +3,35 @@
  "vektor": {
   "renk_bgr": {
    "boy": 48,
-   "sure_ms": 0.097
+   "sure_ms": 0.091
   },
   "renk_hsv": {
    "boy": 48,
-   "sure_ms": 0.119
+   "sure_ms": 0.11
   },
   "lbp": {
    "boy": 256,
-   "sure_ms": 0.109
+   "sure_ms": 0.098
   },
   "hog": {
    "boy": 1764,
-   "sure_ms": 0.765
+   "sure_ms": 0.633
   },
   "glcm": {
    "boy": 16,
-   "sure_ms": 1.02
+   "sure_ms": 0.793
   },
   "moment": {
    "boy": 9,
-   "sure_ms": 0.76
+   "sure_ms": 0.655
   },
   "sift": {
    "boy": 128,
-   "sure_ms": 0.162
+   "sure_ms": 0.123
   },
   "birlesik": {
    "boy": 2068,
-   "sure_ms": 1.019
+   "sure_ms": 0.826
   }
  },
  "olcut_dogru": {
@@ -320,10 +320,27 @@
    "kagit": 0.979
   }
  },
+ "ek": {
+  "kaymis_hog": 0.916,
+  "kaymis_renk_hsv": 0.998,
+  "cim_hog": 0.885,
+  "cim_renk_hsv": 0.127,
+  "normalize_glcm": 51,
+  "normalize_moment": 75,
+  "oklid_paylari": [
+   92.9,
+   6.8,
+   0.3
+  ],
+  "bina_255_yuzde": 72,
+  "bina_lbp_yakinlik": 0.591
+ },
  "kontrol": {
   "renk_calcHist_farki": 0.0,
   "lbp_dongu_farkli_piksel": 0,
   "hog_dongu_en_buyuk_fark": 1.7053025658242404e-13,
+  "glcm_dongu_en_buyuk_fark": 4.440892098500626e-16,
+  "moment_dongu_en_buyuk_fark": 9.43689570931383e-16,
   "lbp_elle_ornek": 241,
   "hog_yatay_kenar_90_derece_orani": 1.0,
   "hog_dikey_kenar_10_ve_170_orani": [
@@ -334,6 +351,7 @@
   "manhattan_cv2_farki": 2.220446049250313e-16,
   "benim_cv2_chisqr_alt_farki": 3.830331607446169e-09,
   "kesisim_cv2_farki": 7.717904093595962e-10,
+  "yakinlik_elle_ornek": 0.987,
   "yakinlik_kendisiyle": 1.0,
   "yakinlik_simetri_farki": 0.0,
   "yakinlik_hic_ortak_yok": 0.0
